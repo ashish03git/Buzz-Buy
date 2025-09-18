@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – BuzzBuy</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background-color: var(--secondary-clr);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .preview-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+    .login-box {
+      background-color: #fff;
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 360px;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      color: var(--primary-clr);
+      margin-bottom: 2rem;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: var(--primary-clr);
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .login-box button:hover {
+      background-color: var(--light-black);
+    }
+
+    .login-box p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .login-box a {
+      color: var(--primary-clr);
+      text-decoration: underline;
+    }
+
+    .back-home {
+      display: block;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--light-black);
+    }
+
+    .back-home i {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box" id="login-box">
+    <h2>Login to BuzzBuy</h2>
+    <form id="login-form">
+      <input type="email" id="login-email" placeholder="Email" required />
+      <input type="password" id="login-password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="signup.html">Register</a></p>
+  </div>
+
+  <div class="login-box" id="user-box" style="display: none;">
+    <img id="user-img" class="preview-img" style="margin-bottom: 1rem;" />
+    <h2 id="user-name"></h2>
+    <p id="user-email"></p>
+    <a href="index.html" style="display: inline-block; margin-top: 1rem;">← Go to Home</a>
+  </div>
+
+  <script>
+    const storedUser = JSON.parse(localStorage.getItem("buzzbuy-user"));
+    const userBox = document.getElementById("user-box");
+    const loginBox = document.getElementById("login-box");
+
+    if (storedUser) {
+      loginBox.style.display = "none";
+      userBox.style.display = "block";
+      document.getElementById("user-name").textContent = storedUser.name;
+      document.getElementById("user-email").textContent = storedUser.email;
+      if (storedUser.profileImage) {
+        document.getElementById("user-img").src = storedUser.profileImage;
+      } else {
+        document.getElementById("user-img").style.display = "none";
+      }
+    }
+
+    // Optional: You can still keep login functionality if needed
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Login not implemented because user is already stored.");
+    });
+  </script>
+</body>
+
+</html>
